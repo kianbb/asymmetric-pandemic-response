@@ -1,48 +1,34 @@
-# Faster Uptake, Slower Let-Down: Asymmetric Community Responses to Changing Risks During a Pandemic
+# Faster Uptake, Slower Let-Down
 
-This repository contains the code and data accompanying the paper:
+**Asymmetric Community Responses to Changing Risks During a Pandemic**  
+Kian Babaei Shalmani, Catherine DiGennaro, Hazhir Rahmandad and Navid Ghaffarzadegan  
+[*Risk Analysis*, 46(4), e70228 (2026)](https://doi.org/10.1111/risa.70228) · [Open full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13036392/) · [Citation](#citation)
 
-> **Babaei Shalmani, K., DiGennaro, C., Rahmandad, H., & Ghaffarzadegan, N. (2026).** Faster Uptake, Slower Let-Down: Asymmetric Community Responses to Changing Risks During a Pandemic. *Risk Analysis*. https://doi.org/10.1111/risa.70228
+Do communities respond to falling risk as quickly as they respond to rising risk? We studied weekly mobility and reported COVID-19 cases across all 50 US states and Washington, DC. **In most states, mobility responded more quickly when case rates rose than when they fell.**
 
-### Authors and affiliations
+We compared forecasts over 54 held-out weeks. The median mean absolute percentage error across jurisdictions was **7.33%** for the asymmetric delay model and **8.28%** for the autoregressive distributed lag (ARDL) benchmark.
 
-- **Kian Babaei Shalmani** — Department of Industrial and Systems Engineering, Virginia Tech, USA
-- **Catherine DiGennaro** — MIT Sloan School of Management, USA
-- **Hazhir Rahmandad** — MIT Sloan School of Management, USA
-- **Navid Ghaffarzadegan** (corresponding author) — Department of Industrial and Systems Engineering, Virginia Tech, USA
+## Explore the study
 
-A precursor version appeared as a peer-reviewed conference paper at the 2024 International System Dynamics Conference (Bergen, Norway): *"Debiasing Human Response Estimations in Dynamic Models: Exploring the Significance of Delay Structure and Asymmetries"* — Honorable Mention, Dana Meadows Award.
+| Research question | Where to start |
+| --- | --- |
+| How did mobility change across states? | [State-level estimates and mobility plots](Models/Python/Empirical_study.ipynb) |
+| How did the forecasts compare? | [ARDL benchmark](Models/Python/ARDL.ipynb) |
+| How did the models perform on synthetic data? | [Simulation study](Models/Python/100_simulation.ipynb) and [single-case analysis](Models/Python/Final_edits.ipynb) |
 
----
+The [observed data](Data/Real%20world) and [synthetic data](Data/Synthetic) are in separate folders. The repository also includes [Vensim models](Models/Vensim) and an [Excel workbook](Models/Excel%20simulation.xlsx).
 
-## Overview
+## Working with the files
 
-We study how communities adjust their protective behaviour as pandemic risk changes. Using synthetic experiments and state-level empirical analysis across all 50 U.S. states and Washington, D.C., we show that community responses to changing risk are asymmetric: protective behaviours are adopted faster than they are relaxed. Ignoring this asymmetry biases parameter estimates and forecasts in behaviourally responsive epidemic models, with implications for the design of vaccination and non-pharmaceutical interventions.
+Git LFS manages the CSV and pickle files. Install [Git LFS](https://git-lfs.com/) before cloning to retrieve the data along with the notebooks.
 
-## Repository structure
-
-```
-.
-├── Data/                       # Real-world and synthetic data
-├── Models/Python/              # Jupyter notebooks
-│   ├── 100_simulation.ipynb    # Generates synthetic data for simulation studies
-│   ├── final_edits.ipynb       # Extended analysis and plotting on a synthetic case
-│   ├── empirical_study.ipynb   # State-level empirical analysis and mobility plots
-│   └── ARDL.ipynb              # Comparison with ARDL-based estimation
-├── LICENSE
-└── README.md
-```
-## Reproduction
-
-**Requirements:** Python 3.x with NumPy, pandas, matplotlib, statsmodels, SciPy; Jupyter notebook or JupyterLab.
-
-**Steps:**
-1. Clone this repository:
 ```bash
-   git clone https://github.com/kianbb/asymmetric-pandemic-response.git
-   cd asymmetric-pandemic-response
+git clone https://github.com/kianbb/asymmetric-pandemic-response.git
+cd asymmetric-pandemic-response
+git lfs pull
 ```
-2. Open the notebooks in `Models/Python/` and run in order. Synthetic data can be regenerated from `100_simulation.ipynb`; empirical analyses use the files in `Data/`.
+
+Open the [Python notebooks](Models/Python) in Jupyter Notebook or JupyterLab. The notebooks use Python 3 and libraries including NumPy, pandas, Matplotlib, SciPy, statsmodels, scikit-learn, SymPy and PySD. Check the imports and local file paths in the notebook you choose before running it.
 
 ## Citation
 
@@ -52,16 +38,24 @@ We study how communities adjust their protective behaviour as pandemic risk chan
   title   = {Faster Uptake, Slower Let-Down: Asymmetric Community Responses to Changing Risks During a Pandemic},
   journal = {Risk Analysis},
   year    = {2026},
+  volume  = {46},
+  number  = {4},
+  pages   = {e70228},
   doi     = {10.1111/risa.70228}
 }
 ```
 
-## License
+## Authors and affiliations at publication
 
-MIT — see `LICENSE`.
+- **Kian Babaei Shalmani** — Department of Industrial and Systems Engineering, Virginia Tech, USA
+- **Catherine DiGennaro** — MIT Sloan School of Management, USA
+- **Hazhir Rahmandad** — MIT Sloan School of Management, USA
+- **Navid Ghaffarzadegan** (corresponding author) — Department of Industrial and Systems Engineering, Virginia Tech, USA
 
-## Contact
+An [earlier conference paper](https://proceedings.systemdynamics.org/2024/abstracts/1462.html) was presented at the 2024 International System Dynamics Conference in Bergen, Norway. Kian Babaei Shalmani and Catherine DiGennaro received an Honorable Mention in the Dana Meadows Award competition for that work.
 
-For questions, please open an issue in this repository, or contact:
-- Kian Babaei Shalmani — kianb@vt.edu
-- Navid Ghaffarzadegan (corresponding author) — navidg@vt.edu
+## Contact and licence
+
+For questions about the files, [open an issue](https://github.com/kianbb/asymmetric-pandemic-response/issues) or contact [Kian Babaei Shalmani](https://orcid.org/0009-0000-9980-6503). For correspondence about the paper, contact [Navid Ghaffarzadegan](mailto:navidg@vt.edu).
+
+[MIT licence](LICENSE)
